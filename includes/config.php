@@ -1,5 +1,18 @@
 
 <?php
+
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 /*
  * Full Name: [MUHAMMAD FARIS SYAHMI BIN ADAM MALIK]
  * Student Reg. Number: 18DIT25F1181]

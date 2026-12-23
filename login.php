@@ -1,11 +1,14 @@
 
 <?php
-session_start();
+require_once __DIR__ . '/includes/config.php';
 
 $users = require __DIR__ . '/data/users.php';
 
 $errorMessage = '';
 $remainingTime = 0;
+if (isset($_GET['status']) && $_GET['status'] === 'timeout') {
+    $errorMessage = 'Your session has expired due to inactivity. Please login again.';
+}
 
 // Check whether the account is locked
 if (isset($_SESSION['lockout_until'])) {
@@ -38,6 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($validLogin) {
             $_SESSION['login_attempts'] = 0;
             unset($_SESSION['lockout_until']);
+
+            session_regenerate_id(true);
 
             $_SESSION['logged_in'] = true;
             $_SESSION['username'] = $username;

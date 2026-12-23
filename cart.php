@@ -10,9 +10,10 @@
  * Academic Session: Session II : 2026/2027
  */
 
-session_start();
+
 
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/auth.php';
 
 // Remove booking
 if ($_SERVER['REQUEST_METHOD'] === 'POST'

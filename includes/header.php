@@ -24,11 +24,15 @@
     <div class="container">
         <a class="navbar-brand" href="index.php">CourtBook</a>
         <div class="d-flex gap-3">
-            <!-- TODO: show Book, Cart and Log out only to users who have logged in -->
-            <a class="link-light" href="booking_form.php">Book</a>
-            <a class="link-light" href="cart.php">Cart</a>
-            <a class="link-light" href="logout.php">Log out</a>
-            <a class="link-light" href="login.php">Log in</a>
+           
+        <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true): ?>
+        <a class="link-light" href="booking_form.php">Book</a>
+        <a class="link-light" href="cart.php">Cart</a>
+        <a class="link-light" href="logout.php">Log out</a>
+        <?php else: ?>
+          <a class="link-light" href="login.php">Log in</a>
+        <?php endif; ?>
+
         </div>
     </div>
 </nav>
