@@ -1,16 +1,14 @@
-
 <?php
+
 /*
- * Full Name: MUHAMMAD FARIS SYAHMI BIN ADAM MAIK
- * Student Reg. Number: 18DIT25F1181
- * Class: SW4_G1
- * Track & Group: SOFTWARE - SW4_G1
+ * Full Name: [MUHAMMAD FARIS SYAHMI BIN ADAM MALIK]
+ * Student Reg. Number: [18DIT25F1181]
+ * Class: [DIT4B]
+ * Track & Group: [SOFTWARE - SW4_G1]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
  */
-
-
 
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/auth.php';
