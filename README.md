@@ -10,6 +10,6 @@ TODO: list THREE (3) made-up accounts. Do not use your real passwords.
 
 | E-mail | Password |
 |---|---|
-|  |  |
-|  |  |
-|  |  |
+| IkanTerbang | 123lompat |
+| GajahBerenang | 123alipan |
+| KucingAdmin | 123cukurukuk |
