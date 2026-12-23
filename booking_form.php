@@ -1,4 +1,3 @@
-
 <?php
 /*
  * Full Name: MUHAMMAD FARIS SYAHMI BIN ADAM MAIK
@@ -12,12 +11,13 @@
 
 $pageTitle = 'Booking Form';
 
-require_once __DIR__ . '/includes/config.php';
+session_start();
 
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/config.php';
 
 $errors = [];
 $old = [];
+$preferredCourt = $_COOKIE['preferred_court'] ?? '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -66,7 +66,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Booking must end by 22:00.';
         }
     }
+
+    // Save valid booking into session cart
+    if (empty($errors)) {
+
+        try {
+            $fee = $feeCalculator->calculateBookingFee(
+                $courtId,
+                $startTime,
+                $hours
+            );
+
+            $_SESSION['cart'][] = [
+                'courtId' => $courtId,
+                'courtName' => $courts[$courtId]['name'],
+                'bookingDate' => $bookingDate,
+                'startTime' => $startTime,
+                'hours' => $hours,
+                'fee' => $fee
+            ];
+
+            // Save preferred court cookie for 30 days
+            setcookie('preferred_court', $courtId, [
+                'expires' => time() + (30 * 24 * 60 * 60),
+                'path' => '/',
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+
+            header('Location: cart.php');
+            exit;
+
+        } catch (\InvalidArgumentException $e) {
+            $errors[] = 'Unable to process this booking.';
+            error_log(
+                date('[Y-m-d H:i:s] ') . $e->getMessage() . PHP_EOL,
+                3,
+                __DIR__ . '/logs/app.log'
+            );
+        }
+    }
+
 }
+
+$pageTitle = 'Booking Form';
+require_once __DIR__ . '/includes/header.php';
+
 ?>
 
 
@@ -96,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php foreach ($courts as $id => $court): ?>
                 <option value="<?= htmlspecialchars($id) ?>"
-    <?= (($old['courtId'] ?? '') === $id) ? 'selected' : '' ?>>
+    <?= (($old['courtId'] ?? $preferredCourt) === $id) ? 'selected' : '' ?>>
                     <?= htmlspecialchars($court['name']) ?>
                 </option>
             <?php endforeach; ?>
