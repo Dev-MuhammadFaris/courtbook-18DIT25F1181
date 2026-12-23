@@ -1,8 +1,8 @@
 # CourtBook
 
-- Full Name: [Your Full Name]
-- Student Reg. Number: [Your Registration Number]
-- Class: [Your Class]
+- Full Name: [MUHAMMAD FARIS SYAHMI BIN ADAM MALIK]
+- Student Reg. Number: [18DIT25F1181]
+- Class: [SW4_G1 - DIT4B]
 
 ## Test accounts
 
